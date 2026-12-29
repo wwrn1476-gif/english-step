@@ -1,45 +1,32 @@
-姓名：构建英语步骤
+name: Build English Step
 
-在……之上::
+on:
   workflow_dispatch:
-  推:
-    分支机构: [主要的]
+  push:
+    branches:
+      - main
 
-招聘:
-  建立:
-    run-on: 优酷最新版本
-    步骤:
-      - 姓名：检出
-uses：操作/签出@v4
+jobs:
+  build:
+    runs-on: ubuntu-latest
 
-      - 姓名：设置节点姓名：设置节点
-        uses：操作/设置-节点@v4
-        和……一起:
-          节点版本: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - 姓名摘录来源ZIP- 姓名摘录来源ZIP
-跑:|
-mkdir应用程序
-zip_FILE=$(find. -maxdepth1-name'*.zip'|head-n1)
-如果[-z"$ZIP_FILE"]；则
-echo"找不到ZIP文件"
-出口1
-          fi
-解压缩-q"$ZIP_FILE"-d应用程序
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
-      - 姓名：安装并生成
-跑：||
-没有roject_DIR=$(目录名"$(查找app-name包.JSON-print-Quit)")
-如果[-z"$PROJECT_DIR"]；则
-echo”包.json未找到”
-出口1
-          fi
-CD"$PROJECT_DIR"
-npm安装
-npm运行构建--OUTDIR"$GITHUB_WORKSPACE/dist"
+      - name: Install dependencies
+        run: npm install
 
-      - 姓名：上传Web构建
-uses：操作/上载工件@v4
-        和……一起:
-          姓名:英语-步骤-网络姓名:英语-步骤-网络
-          路径: 其他
+      - name: Build app
+        run: npm run build
+
+      - name: Upload web build
+        uses: actions/upload-artifact@v4
+        with:
+          name: english-step-web
+          path: dist/
