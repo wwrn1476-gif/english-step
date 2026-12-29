@@ -1,0 +1,6 @@
+{
+  "name": "语言猫 English Step",
+  "description": "面向零基础学习者的安卓友好型深色简约英语学习应用，从26个英文字母与日常问候开始，内置单词本、艾宾浩斯复习、打卡记录与猫咪吉祥物陪伴。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
